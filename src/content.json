@@ -1,0 +1,50 @@
+{
+  "brand": "Meera Verma",
+  "nav": [
+    {
+      "label": "Home",
+      "href": "#home"
+    },
+    {
+      "label": "Benefits",
+      "href": "#features"
+    },
+    {
+      "label": "Get started",
+      "href": "#get-started"
+    }
+  ],
+  "eyebrow": "PRACTICAL LEARNING • PERSONAL GROWTH",
+  "headline": "Make your next step count.",
+  "intro": "Build confidence with practical learning, focused guidance and a clear path forward.",
+  "cta": {
+    "label": "Explore the benefits",
+    "href": "#features"
+  },
+  "features_heading": "Small steps. Meaningful progress.",
+  "features_intro": "A simple approach to building skills that stay with you.",
+  "features": [
+    {
+      "number": "01",
+      "title": "Learn with clarity",
+      "description": "Short, focused lessons that turn complex ideas into practical steps."
+    },
+    {
+      "number": "02",
+      "title": "Build useful habits",
+      "description": "Guided activities help you apply what you learn in everyday work."
+    },
+    {
+      "number": "03",
+      "title": "Grow at your pace",
+      "description": "A flexible learning path designed around your schedule."
+    }
+  ],
+  "closing_heading": "Ready to take the next step?",
+  "closing_copy": "Discover the benefits and find a learning rhythm that works for you.",
+  "closing_cta": {
+    "label": "Review the benefits",
+    "href": "#features"
+  },
+  "footer": "Meera Verma • Practical learning for everyday growth."
+}

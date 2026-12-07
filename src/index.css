@@ -1,0 +1,549 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   1. Theme and global styles
+========================= */
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #173d32;
+  background: #fffdf7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --background: #fffdf7;
+  --text-dark: #173d32;
+  --primary: #215b49;
+  --text-muted: #456356;
+  --hero-bg: #f0f4ea;
+  --closing-bg: #e3ebdd;
+  --border: #d5e1d4;
+  --accent: #f5cb87;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background: var(--background);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1240px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 28px;
+}
+
+/* =========================
+   2. Header
+========================= */
+
+.site-header {
+  background: var(--background);
+  padding: 23px 0 33px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand img {
+  display: block;
+  width: 220px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navigation a {
+  color: var(--text-dark);
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.navigation a:hover {
+  color: var(--primary);
+}
+
+.navigation a:last-child {
+  background: var(--primary);
+  color: white;
+  padding: 12px 20px;
+  min-width: 185px;
+  border-radius: 11px;
+  font-weight: 700;
+}
+
+.navigation a:last-child:hover {
+  background: #173d32;
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--text-dark);
+  cursor: pointer;
+  font-size: 22px;
+}
+
+/* =========================
+   3. Hero section
+========================= */
+
+/* .hero {
+  background: var(--hero-bg);
+  border-radius: 24px;
+  padding: 32px 44px;
+} */
+
+.hero {
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+  background: var(--hero-bg);
+  border-radius: 24px;
+  padding: 32px 40px;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-content {
+  padding: 12px 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 4vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  max-width: 520px;
+  margin-bottom: 18px;
+}
+
+.hero-content p {
+  color: var(--text-muted);
+  font-size: 20px;
+  line-height: 1.4;
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: white;
+  padding: 13px 19px;
+  min-height: 48px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.primary-button:hover {
+  background: #173d32;
+  transform: translateY(-2px);
+}
+
+.hero-image {
+  width: 100%;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+/* =========================
+   4. Features section
+========================= */
+
+.features {
+  padding-top: 24px;
+  padding-bottom: 28px;
+}
+
+.section-heading {
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.section-heading p {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.feature-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 18px 22px;
+  min-height: 178px;
+}
+
+.feature-number {
+  display: block;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.feature-card h3 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* =========================
+   5. Closing section
+========================= */
+
+.closing-section {
+  background: var(--closing-bg);
+  border-radius: 18px;
+  padding: 24px 30px;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+.closing-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.closing-content h2 {
+  font-size: 27px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.closing-content p {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.closing-content .primary-button {
+  flex-shrink: 0;
+  min-width: 222px;
+}
+
+/* =========================
+   6. Footer
+========================= */
+
+.site-footer {
+  padding: 4px 0 24px;
+}
+
+.site-footer p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* =========================
+   7. Tablet responsive
+========================= */
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 28px;
+  }
+
+  .hero-inner {
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .closing-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================
+   8. Mobile responsive
+========================= */
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .site-header {
+    padding: 17px 0 19px;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .brand img {
+    width: 165px;
+    height: auto;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 20px;
+  }
+
+  .menu-toggle::before {
+    content: "Menu";
+    font-size: 16px;
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 20px;
+    right: 20px;
+    z-index: 10;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    box-shadow: 0 8px 24px rgba(23, 61, 50, 0.08);
+  }
+
+  .navigation.open {
+    display: flex;
+  }
+
+  .navigation a:last-child {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .hero {
+    padding: 22px 16px 16px;
+    border-radius: 20px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hero-content {
+    padding: 0;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -0.7px;
+    margin-bottom: 24px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .primary-button {
+    min-height: 48px;
+    padding: 12px 19px;
+  }
+
+  .hero-image img {
+    border-radius: 16px;
+  }
+
+  .features {
+    padding-top: 22px;
+    padding-bottom: 26px;
+  }
+
+  .section-heading {
+    margin-bottom: 16px;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .section-heading p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .feature-card {
+    min-height: 140px;
+    padding: 13px 16px;
+    border-radius: 16px;
+  }
+
+  .feature-card h3 {
+    font-size: 22px;
+  }
+
+  .feature-card p {
+    font-size: 15px;
+  }
+
+  .closing-section {
+    padding: 16px;
+    border-radius: 17px;
+    margin-bottom: 20px;
+  }
+
+  .closing-content {
+    gap: 20px;
+  }
+
+  .closing-content h2 {
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .closing-content p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .closing-content .primary-button {
+    min-width: 220px;
+  }
+
+  .site-footer {
+    padding-bottom: 24px;
+  }
+
+  .site-footer p {
+    font-size: 14px;
+    max-width: 300px;
+  }
+}
+
+/* =========================
+   9. Small mobile screens
+========================= */
+
+@media (max-width: 360px) {
+  .brand img {
+    width: 150px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .closing-content h2 {
+    font-size: 24px;
+  }
+}
